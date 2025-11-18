@@ -1,0 +1,72 @@
+﻿@model IEnumerable<GestaoDocumentos.Models.DocumentoDefinitivo>
+
+@{
+	ViewData["Title"] = "Index";
+}
+
+<h1>Documentos Temporários</h1>
+
+<p>
+	<a asp-action="Create">Create New</a>
+</p>
+<table class="table table-bordered">
+	<thead>
+		<tr>
+			<th>
+				@Html.DisplayNameFor(model => model.DataCriacao)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.DataUpload)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Nome)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Caminho)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Tipo)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Responsavel)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.TempoArmazenado)
+			</th>
+			<th></th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var item in Model)
+		{
+			<tr>
+				<td>
+					@Html.DisplayFor(modelItem => item.DataCriacao)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.DataUpload)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.Nome)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.Caminho)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.Tipo)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.Responsavel)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.TempoArmazenado)
+				</td>
+				<td>
+					<a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+					<a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+					<a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>
